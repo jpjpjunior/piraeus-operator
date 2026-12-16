@@ -1,0 +1,19 @@
+apiVersion: kustomize.config.k8s.io/v1beta1
+kind: Kustomization
+
+# Deployment overlay for this fork. All resources come from config/default
+# (CRDs, RBAC, manager deployment, webhook, gencert), namespaced to
+# "piraeus-datastore" with the piraeus-operator- name prefix.
+resources:
+- ../default
+
+# The operator image to deploy. NOTE: "name" must match the image as rewritten
+# by config/default (controller:latest -> quay.io/piraeusdatastore/piraeus-operator).
+#
+# Default below: the upstream release image. After building and pushing your own
+# image from this fork, change these lines, e.g.:
+#   newName: ghcr.io/jpjpjunior/piraeus-operator
+#   newTag: v2.12.1-deps-updated
+images:
+- name: quay.io/piraeusdatastore/piraeus-operator
+  newTag: v2.12.1
