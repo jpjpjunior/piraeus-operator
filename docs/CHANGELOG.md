@@ -12,10 +12,22 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Add the Helm chart values `tls.caBundle`, `tls.certificate` and `tls.key` to set a fixed webhook certificate, or
   only the CA of a Secret created outside the chart, so `helm template` and Argo CD render the same output every time.
 
+### Changed
+
+- Updated images:
+    * LINSTOR CSI 1.13.4
+    * DRBD Module Loader 9.3.5
+    * DRBD Shutdown Guard 1.1.3
+    * Latest CSI sidecar images
+- Bumped Go dependencies: Kubernetes libraries to v0.37.4, Cluster API to v1.15.0, and the LINSTOR CSI client
+  library to v1.13.4.
+
 ### Fixed
 
 - Fix the dead link to the v1 to v2 upgrade guide in the Helm chart's "Refusing to upgrade from v1 deployment" error.
 - Delete the Secret cert-manager issues for satellite internal TLS together with the LinstorSatellite.
+- Point the optional kube-rbac-proxy image at `quay.io/brancz/kube-rbac-proxy`: the `gcr.io/kubebuilder` repository
+  no longer hosts new releases, so the v0.23.1 tag only exists on quay.io.
 
 ## [v2.12.1] - 2026-10-28
 
