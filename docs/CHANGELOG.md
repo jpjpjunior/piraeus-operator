@@ -5,6 +5,18 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [Unreleased]
+
+### Added
+
+- Add the Helm chart values `tls.caBundle`, `tls.certificate` and `tls.key` to set a fixed webhook certificate, or
+  only the CA of a Secret created outside the chart, so `helm template` and Argo CD render the same output every time.
+
+### Fixed
+
+- Fix the dead link to the v1 to v2 upgrade guide in the Helm chart's "Refusing to upgrade from v1 deployment" error.
+- Delete the Secret cert-manager issues for satellite internal TLS together with the LinstorSatellite.
+
 ## [v2.12.1] - 2026-10-28
 
 ### Added
